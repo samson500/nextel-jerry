@@ -209,8 +209,8 @@
         </div>
     <!--[if ENDBLOCK]><![endif]-->
         <!--[if BLOCK]><![endif]-->    <div x-data="{
-            dismissed: JSON.parse(localStorage.getItem('nxjeff_announcements') || '[]'),
-            hide(id) { this.dismissed.push(id); localStorage.setItem('nxjeff_announcements', JSON.stringify(this.dismissed)); }
+            dismissed: JSON.parse(localStorage.getItem('nx_announcements') || '[]'),
+            hide(id) { this.dismissed.push(id); localStorage.setItem('nx_announcements', JSON.stringify(this.dismissed)); }
          }"
          class="flex flex-col gap-2.5">
         <!--[if BLOCK]><![endif]-->            <div                  class="flex items-start gap-3 rounded-[16px] px-4 py-3.5 bg-success/10 text-success">
@@ -219,7 +219,7 @@
                     <p class="font-heading font-medium text-text text-[14px]">Join our Official Telegram channel! </p>
                     <div class="flex items-center gap-2 mt-0.5">
                         <p class="font-sans text-muted text-[13px] flex-1">Get real time updates, video tutorials, and insider strategies to boost your earnings!</p>
-                        <a href="https://t.me/nextelconnect" target="_blank" rel="noopener noreferrer"
+                        <a id="tgChannelLink" href="" target="_blank" rel="noopener noreferrer"
                            class="shrink-0 inline-flex items-center gap-1 rounded-full bg-primary px-2.5 py-1 font-sans text-white text-[11px] hover:opacity-90 transition">
                             Join<i class="ri-arrow-right-line text-[11px]"></i>
                         </a>
@@ -233,13 +233,13 @@
             <div class="lg:col-span-12 xl:col-span-12 flex flex-col gap-6">
 
                 <div x-data="{
-        hidden: JSON.parse(localStorage.getItem('nxjeff_hide_balance') || 'false'),
+        hidden: JSON.parse(localStorage.getItem('nx_hide_balance') || 'false'),
         i: 0,
         balances: JSON.parse('[{\u0022label\u0022:\u0022Total Balance\u0022,\u0022amount\u0022:\u0022$34.21\u0022,\u0022exact\u0022:\u0022$34.21\u0022,\u0022today\u0022:null,\u0022wallet\u0022:\u0022lifetime\u0022},{\u0022label\u0022:\u0022Current Balance\u0022,\u0022amount\u0022:\u0022$34.21\u0022,\u0022exact\u0022:\u0022$34.21\u0022,\u0022today\u0022:\u0022$0.00\u0022,\u0022wallet\u0022:\u0022total\u0022},{\u0022label\u0022:\u0022Nextel Shares\u0022,\u0022amount\u0022:\u0022$0.00\u0022,\u0022exact\u0022:\u0022$0.00\u0022,\u0022today\u0022:\u0022$0.00\u0022,\u0022wallet\u0022:\u0022shareholder\u0022},{\u0022label\u0022:\u0022Ads Revenue\u0022,\u0022amount\u0022:\u0022$0.00\u0022,\u0022exact\u0022:\u0022$0.00\u0022,\u0022today\u0022:\u0022$0.00\u0022,\u0022wallet\u0022:\u0022ads_revenue\u0022},{\u0022label\u0022:\u0022Connect Bonus\u0022,\u0022amount\u0022:\u0022$33.80\u0022,\u0022exact\u0022:\u0022$33.80\u0022,\u0022today\u0022:\u0022$0.00\u0022,\u0022wallet\u0022:\u0022referral_bonus\u0022},{\u0022label\u0022:\u0022Target Reward\u0022,\u0022amount\u0022:\u0022$0.00\u0022,\u0022exact\u0022:\u0022$0.00\u0022,\u0022today\u0022:\u0022$0.00\u0022,\u0022wallet\u0022:\u0022reward\u0022},{\u0022label\u0022:\u0022N-Cloud Calls\u0022,\u0022amount\u0022:\u0022$0.41\u0022,\u0022exact\u0022:\u0022$0.41\u0022,\u0022today\u0022:\u0022$0.00\u0022,\u0022wallet\u0022:\u0022cloud_call\u0022},{\u0022label\u0022:\u0022N-Cloud SMS\u0022,\u0022amount\u0022:\u0022$0.00\u0022,\u0022exact\u0022:\u0022$0.00\u0022,\u0022today\u0022:\u0022$0.00\u0022,\u0022wallet\u0022:\u0022cloud_sms\u0022}]'),
         next() { this.i = (this.i + 1) % this.balances.length },
         toggle() {
             this.hidden = ! this.hidden;
-            localStorage.setItem('nxjeff_hide_balance', JSON.stringify(this.hidden));
+            localStorage.setItem('nx_hide_balance', JSON.stringify(this.hidden));
             window.dispatchEvent(new CustomEvent('nx-balance-visibility', { detail: this.hidden }));
         },
      }"
